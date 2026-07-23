@@ -1,0 +1,12 @@
+anthropic
+fastapi
+httpx
+jinja2
+pillow
+playwright
+pydantic
+pydantic-settings
+python-multipart
+python-pptx
+tenacity
+uvicorn[standard]

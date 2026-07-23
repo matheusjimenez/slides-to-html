@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedCof Slide Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand-link" href="/" aria-label="MedCof Slide Studio">
+        <img
+          class="brand-logo"
+          src="/assets/logos/medcof_logo_red.svg"
+          width="27"
+          height="33"
+          alt="MedCof"
+        >
+        <span class="brand-copy">
+          <span class="body-medium-strong text-text-default">MEDCOF</span>
+          <span class="body-small text-text-secondary">SLIDE STUDIO</span>
+        </span>
+      </a>
+      <span class="status-pill body-small-strong">AI ART DIRECTION</span>
+    </header>
+
+    <div class="brand-ribbon" aria-hidden="true">
+      <img src="/assets/images/multi-color-welcome-modal-header-bg.png" alt="">
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow body-small-strong">Presentation intelligence</p>
+        <h1 class="heading-display text-text-default">
+          De slides comuns a
+          <span>experiências memoráveis.</span>
+        </h1>
+        <p class="lede body-xlarge text-text-secondary">
+          Extração estrutural, direção de arte e crítica visual em três ondas.
+          Cada slide é redesenhado, renderizado e refinado até o padrão premium MedCof.
+        </p>
+      </div>
+      <figure class="hero-visual">
+        <img
+          src="/assets/images/cofbot-holding-world.png"
+          alt="Cofbot, mascote MedCof, segurando o mundo"
+          width="643"
+        >
+      </figure>
+    </section>
+
+    <section class="workspace">
+      <div class="container-outer shadow-100">
+        <form id="upload-form" class="container-inner shadow-200">
+          <div class="panel-heading">
+            <span class="step-badge body-small-strong">01</span>
+            <div>
+              <h2 class="heading-large text-text-default">Apresentação</h2>
+              <p class="body-medium text-text-secondary">Arquivo PowerPoint de origem</p>
+            </div>
+          </div>
+
+          <label class="dropzone" id="pptx-dropzone">
+            <input id="pptx" name="pptx" type="file" accept=".pptx" required>
+            <span class="upload-icon" aria-hidden="true"><i data-lucide="upload"></i></span>
+            <strong class="body-large-strong text-text-default">Arraste seu arquivo .pptx</strong>
+            <span class="body-medium text-text-secondary">ou clique para selecionar · até 100 MB</span>
+            <output id="pptx-name" class="body-medium-strong"></output>
+          </label>
+
+          <div class="divider"></div>
+
+          <div class="panel-heading">
+            <span class="step-badge body-small-strong">02</span>
+            <div>
+              <h2 class="heading-large text-text-default">Identidade visual</h2>
+              <p class="body-medium text-text-secondary">Defina a fonte da marca</p>
+            </div>
+          </div>
+
+          <div class="identity-banner" aria-hidden="true">
+            <img
+              src="/assets/images/multi-color-welcome-banner-painting-logo.png"
+              alt=""
+              width="448"
+              height="130"
+            >
+          </div>
+
+          <div class="mode-grid" role="radiogroup" aria-label="Fonte da identidade visual">
+            <label>
+              <input type="radio" name="brand_mode" value="extract">
+              <span class="mode-option">
+                <b class="body-medium-strong text-text-default">Extrair</b>
+                <small class="body-small">Do próprio PPTX</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="brand_mode" value="upload">
+              <span class="mode-option">
+                <b class="body-medium-strong text-text-default">Fornecer</b>
+                <small class="body-small">Seus assets</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="brand_mode" value="merge" checked>
+              <span class="mode-option">
+                <b class="body-medium-strong text-text-default">Combinar</b>
+                <small class="body-small">Upload prioritário</small>
+              </span>
+            </label>
+          </div>
+
+          <label class="asset-upload">
+            <input id="brand-assets" name="brand_assets" type="file" accept="image/*,.svg,.ttf,.otf,.woff,.woff2" multiple>
+            <span class="asset-upload-icon" aria-hidden="true">
+              <img src="/assets/logos/medcof_logo_red.svg" width="16" height="20" alt="">
+            </span>
+            <span>
+              <b class="body-medium-strong text-text-default">Adicionar logos, imagens ou fontes</b>
+              <small id="asset-count" class="body-small text-text-secondary">Opcional</small>
+            </span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-brand btn-lg body-large-strong" type="submit" id="submit-button">
+              <span>Iniciar transformação</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+            <p id="form-error" class="error body-medium" role="alert"></p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="container-outer shadow-100">
+        <div class="container-inner shadow-200">
+          <div class="panel-heading">
+            <span class="step-badge body-small-strong">03</span>
+            <div>
+              <h2 class="heading-large text-text-default">Harness de qualidade</h2>
+              <p class="body-medium text-text-secondary">Validação autônoma em três ondas</p>
+            </div>
+            <button
+              type="button"
+              id="cancel-button"
+              class="btn btn-ghost btn-sm body-small-strong harness-cancel"
+              hidden
+            >
+              <i data-lucide="octagon-x" aria-hidden="true"></i>
+              <span>Cancelar</span>
+            </button>
+            <button
+              type="button"
+              id="resume-button"
+              class="btn btn-brand btn-sm body-small-strong harness-resume"
+              hidden
+            >
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Retomar processamento</span>
+            </button>
+          </div>
+
+          <div class="harness-toolbar">
+            <div class="harness-stat">
+              <small class="body-small text-text-secondary">Tempo</small>
+              <strong id="elapsed-time" class="body-medium-strong text-text-default">00:00</strong>
+            </div>
+            <div class="harness-stat">
+              <small class="body-small text-text-secondary">Tokens</small>
+              <strong id="usage-tokens" class="body-medium-strong text-text-default">0</strong>
+            </div>
+            <div class="harness-stat">
+              <small class="body-small text-text-secondary">Custo estimado</small>
+              <strong id="usage-cost" class="body-medium-strong text-text-default">US$ 0,0000</strong>
+            </div>
+          </div>
+
+          <ol class="waves">
+            <li data-stage="wave1">
+              <span class="body-small-strong">1</span>
+              <div>
+                <b class="body-medium-strong text-text-default">Geração estrutural</b>
+                <small class="body-small">HTML, CSS e Design System</small>
+                <small class="body-small model-tag" data-model-for="wave1"></small>
+              </div>
+            </li>
+            <li data-stage="wave2">
+              <span class="body-small-strong">2</span>
+              <div>
+                <b class="body-medium-strong text-text-default">Renderização visual</b>
+                <small class="body-small">Playwright · 1920 × 1080</small>
+              </div>
+            </li>
+            <li data-stage="wave3">
+              <span class="body-small-strong">3</span>
+              <div>
+                <b class="body-medium-strong text-text-default">Crítica e refatoração</b>
+                <small class="body-small" data-wave3-desc>Diretor de Arte · score ≥ 9.0</small>
+                <small class="body-small model-tag" data-model-for="wave3"></small>
+              </div>
+            </li>
+          </ol>
+
+          <details class="agents-panel">
+            <summary class="body-small-strong text-text-secondary">Agentes &amp; modelos em cada fase</summary>
+            <ol id="agents-list" class="agents-list"></ol>
+          </details>
+
+          <div class="preview" id="preview" tabindex="0" aria-label="Prévia do slide · use as setas do teclado para navegar">
+            <div class="preview-empty">
+              <img
+                class="preview-mascot"
+                src="/assets/images/cofbot-construction-worker.svg"
+                alt=""
+                width="180"
+                height="138"
+              >
+              <p class="body-small text-text-disabled">O último render aparecerá aqui</p>
+            </div>
+            <img id="preview-image" alt="Prévia do slide em processamento">
+            <span id="preview-label" class="preview-label body-small-strong"></span>
+            <button type="button" class="preview-nav preview-nav-prev" id="preview-prev" aria-label="Slide anterior" hidden>
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="preview-nav preview-nav-next" id="preview-next" aria-label="Próximo slide" hidden>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="preview-live-btn body-small-strong" id="preview-live-btn" hidden>
+              Acompanhar em tempo real
+            </button>
+          </div>
+          <p class="preview-hint body-small text-text-secondary" id="preview-hint" hidden>
+            Clique em um slide na lista abaixo para ver a prévia · use ← → para navegar
+          </p>
+
+          <div class="progress-copy">
+            <span id="stage-label" class="body-medium text-text-secondary">Aguardando apresentação</span>
+            <strong id="progress-value" class="body-medium-strong text-text-default">0%</strong>
+          </div>
+          <div class="progress-track"><i id="progress-bar"></i></div>
+
+          <div class="slide-activity" id="slide-activity" hidden>
+            <p class="body-small-strong text-text-secondary activity-heading">Progresso por slide</p>
+            <ol id="slide-list" class="slide-list"></ol>
+          </div>
+
+          <details class="thinking-feed" id="thinking-feed" hidden>
+            <summary class="body-small-strong text-text-secondary">
+              Atividade da IA · raciocínio, modelo e custo por chamada
+            </summary>
+            <ol id="thinking-list" class="thinking-list"></ol>
+          </details>
+
+          <a id="result-link" class="btn btn-primary btn-lg body-large-strong result-link" target="_blank" rel="noopener">
+            Abrir deck final
+            <i data-lucide="external-link" aria-hidden="true"></i>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="gallery-section" id="gallery-section" aria-live="polite">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow body-small-strong">Resultado</p>
+          <h2 class="heading-display text-text-default">Antes &amp; depois</h2>
+        </div>
+        <p class="body-medium text-text-secondary">Comparação visual e nota final de cada slide.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

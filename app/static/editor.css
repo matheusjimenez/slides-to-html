@@ -1,0 +1,460 @@
+/* Editor manual estilo PowerPoint — reutiliza os tokens de styles.css */
+
+.editor-body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+/* ---------- Ribbon ---------- */
+
+.editor-ribbon {
+  display: grid;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  z-index: 20;
+}
+
+.ribbon-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ribbon-titlebar .brand-link {
+  gap: 0.5rem;
+}
+
+.ribbon-titlebar .brand-logo {
+  width: 1.25rem;
+}
+
+.titlebar-divider {
+  width: 1px;
+  height: 1.25rem;
+  background: var(--color-border);
+}
+
+.titlebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 9999px;
+  color: var(--color-text-secondary);
+  background: var(--color-neutral-50);
+  white-space: nowrap;
+}
+
+.save-status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-neutral-300);
+}
+
+.save-status[data-state="dirty"] {
+  color: var(--color-brand);
+  background: var(--color-red-50);
+}
+
+.save-status[data-state="dirty"]::before {
+  background: var(--color-brand);
+}
+
+.save-status[data-state="saved"] {
+  color: var(--color-green-500);
+  background: color-mix(in oklab, var(--color-green-500) 10%, white);
+}
+
+.save-status[data-state="saved"]::before {
+  background: var(--color-green-500);
+}
+
+.save-status[data-state="error"] {
+  color: var(--color-destructive);
+  background: var(--color-red-50);
+}
+
+.save-status[data-state="error"]::before {
+  background: var(--color-destructive);
+}
+
+.ribbon-groups {
+  display: flex;
+  align-items: stretch;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  overflow-x: auto;
+}
+
+.ribbon-group {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0 0.375rem;
+}
+
+.ribbon-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ribbon-label {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ribbon-sep {
+  width: 1px;
+  margin: 0.25rem 0;
+  background: var(--color-border);
+  flex: 0 0 auto;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--color-text-default);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--color-neutral-50);
+  border-color: var(--color-border);
+}
+
+.icon-btn.is-active {
+  color: var(--color-brand);
+  background: var(--color-red-50);
+  border-color: var(--color-red-100);
+}
+
+.icon-btn:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.icon-btn-danger:hover:not(:disabled) {
+  color: var(--color-destructive);
+  background: var(--color-red-50);
+  border-color: var(--color-red-100);
+}
+
+.color-btn {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  padding-bottom: 0.25rem;
+}
+
+.color-btn .color-swatch {
+  width: 1rem;
+  height: 0.2rem;
+  border-radius: 1px;
+  background: #1a1a1a;
+}
+
+.color-btn input[type="color"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ribbon-select {
+  height: 2rem;
+  padding: 0 0.5rem;
+  max-width: 9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  color: var(--color-text-default);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.ribbon-select-narrow {
+  max-width: 4.25rem;
+}
+
+.ribbon-group-ai {
+  min-width: 16rem;
+}
+
+.ai-form {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.ai-input {
+  width: 15rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: var(--color-text-default);
+}
+
+.ai-input:focus-visible {
+  outline: 2px solid var(--color-btn-brand-outline);
+  outline-offset: 1px;
+}
+
+.ai-input:disabled {
+  opacity: 0.6;
+}
+
+#ai-status.is-busy {
+  color: var(--color-brand);
+}
+
+/* ---------- Corpo (miniaturas / canvas / inspector) ---------- */
+
+.editor-main {
+  display: grid;
+  grid-template-columns: 12.5rem 1fr 14rem;
+  min-height: 0;
+}
+
+.editor-slides,
+.editor-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0.75rem;
+  background: var(--color-surface);
+  overflow-y: auto;
+}
+
+.editor-slides {
+  border-right: 1px solid var(--color-border);
+}
+
+.editor-inspector {
+  border-left: 1px solid var(--color-border);
+}
+
+.panel-title {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.thumbs {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumb {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-background);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.thumb:hover {
+  border-color: var(--color-neutral-300);
+}
+
+.thumb.is-active {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brand) 18%, transparent);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background: var(--color-neutral-100);
+}
+
+.thumb-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.125rem;
+  color: var(--color-text-secondary);
+}
+
+.thumb.is-active .thumb-caption {
+  color: var(--color-brand);
+}
+
+/* Canvas central */
+
+.editor-canvas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 20%, color-mix(in oklab, var(--color-brand) 10%, transparent), transparent 45%),
+    var(--color-neutral-900);
+}
+
+.canvas-viewport {
+  position: relative;
+}
+
+.slide-stage {
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+}
+
+.slide-stage iframe {
+  display: block;
+  width: 1920px;
+  height: 1080px;
+  border: 0;
+}
+
+/* Overlay de seleção no documento pai */
+
+.selection-overlay {
+  position: absolute;
+  z-index: 10;
+  border: 1.5px solid var(--color-brand);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.selection-overlay[hidden] {
+  display: none;
+}
+
+.selection-overlay .handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--color-brand);
+  border-radius: 9999px;
+  background: #fff;
+  pointer-events: auto;
+}
+
+.handle-nw { top: -6px; left: -6px; cursor: nwse-resize; }
+.handle-n  { top: -6px; left: calc(50% - 5px); cursor: ns-resize; }
+.handle-ne { top: -6px; right: -6px; cursor: nesw-resize; }
+.handle-e  { top: calc(50% - 5px); right: -6px; cursor: ew-resize; }
+.handle-se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+.handle-s  { bottom: -6px; left: calc(50% - 5px); cursor: ns-resize; }
+.handle-sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+.handle-w  { top: calc(50% - 5px); left: -6px; cursor: ew-resize; }
+
+/* Escudo transparente durante drags iniciados no documento pai
+   (impede o iframe de "engolir" os mousemoves) */
+.drag-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  cursor: grabbing;
+}
+
+.drag-shield[hidden] {
+  display: none;
+}
+
+/* Inspector */
+
+.inspector-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+
+.inspector-fields label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.inspector-fields input[type="number"] {
+  width: 100%;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  color: var(--color-text-default);
+  background: var(--color-surface);
+}
+
+.inspector-fields input[type="number"]:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-neutral-50);
+}
+
+.inspector-fill {
+  grid-column: 1 / -1;
+}
+
+.inspector-fields input[type="color"] {
+  width: 100%;
+  height: 2rem;
+  padding: 0.125rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+#inspector-empty {
+  margin: 0;
+}
+
+.editor-body.has-selection #inspector-empty {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .editor-main {
+    grid-template-columns: 9rem 1fr 11rem;
+  }
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor · MedCof Slide Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/editor.css">
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+<body class="editor-body">
+  <header class="editor-ribbon">
+    <div class="ribbon-titlebar">
+      <a class="brand-link" href="/" aria-label="MedCof Slide Studio">
+        <img class="brand-logo" src="/assets/logos/medcof_logo_red.svg" width="20" height="24" alt="MedCof">
+        <span class="body-medium-strong text-text-default">SLIDE STUDIO</span>
+      </a>
+      <span class="titlebar-divider" aria-hidden="true"></span>
+      <span id="editor-title" class="body-medium-strong text-text-default">Slide —</span>
+      <div class="titlebar-actions">
+        <span id="save-status" class="save-status body-small-strong" data-state="clean">Sem alterações</span>
+        <button type="button" id="btn-save" class="btn btn-brand btn-sm body-small-strong">
+          <i data-lucide="save" aria-hidden="true"></i>
+          <span>Salvar</span>
+        </button>
+        <button type="button" id="btn-download" class="btn btn-secondary btn-sm body-small-strong">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>Baixar HTML</span>
+        </button>
+        <a id="btn-back" class="btn btn-ghost btn-sm body-small-strong" href="/">
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+          <span>Voltar</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ribbon-groups">
+      <div class="ribbon-group">
+        <div class="ribbon-controls">
+          <button type="button" id="btn-undo" class="icon-btn" data-keep-focus title="Desfazer (Ctrl+Z)" disabled>
+            <i data-lucide="undo-2" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-redo" class="icon-btn" data-keep-focus title="Refazer (Ctrl+Y)" disabled>
+            <i data-lucide="redo-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="ribbon-label body-small text-text-secondary">Desfazer</span>
+      </div>
+
+      <span class="ribbon-sep" aria-hidden="true"></span>
+
+      <div class="ribbon-group">
+        <div class="ribbon-controls">
+          <select id="font-family" class="ribbon-select body-medium" title="Família da fonte">
+            <option value="">Fonte</option>
+            <option value="Inter, sans-serif">Inter</option>
+            <option value="'Switzer', sans-serif">Switzer</option>
+            <option value="Roboto, sans-serif">Roboto</option>
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Helvetica, sans-serif">Helvetica</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="'Courier New', monospace">Courier New</option>
+            <option value="Montserrat, sans-serif">Montserrat</option>
+            <option value="Poppins, sans-serif">Poppins</option>
+          </select>
+          <select id="font-size" class="ribbon-select ribbon-select-narrow body-medium" title="Tamanho da fonte (px)">
+            <option value="">Tam.</option>
+            <option>12</option>
+            <option>14</option>
+            <option>16</option>
+            <option>18</option>
+            <option>20</option>
+            <option>24</option>
+            <option>28</option>
+            <option>32</option>
+            <option>36</option>
+            <option>40</option>
+            <option>48</option>
+            <option>56</option>
+            <option>64</option>
+            <option>72</option>
+            <option>96</option>
+          </select>
+          <button type="button" id="btn-bold" class="icon-btn" data-keep-focus title="Negrito (Ctrl+B)">
+            <i data-lucide="bold" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-italic" class="icon-btn" data-keep-focus title="Itálico (Ctrl+I)">
+            <i data-lucide="italic" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-underline" class="icon-btn" data-keep-focus title="Sublinhado (Ctrl+U)">
+            <i data-lucide="underline" aria-hidden="true"></i>
+          </button>
+          <label class="icon-btn color-btn" title="Cor do texto">
+            <i data-lucide="baseline" aria-hidden="true"></i>
+            <span class="color-swatch" id="text-color-swatch"></span>
+            <input type="color" id="text-color" value="#1a1a1a">
+          </label>
+        </div>
+        <span class="ribbon-label body-small text-text-secondary">Fonte</span>
+      </div>
+
+      <span class="ribbon-sep" aria-hidden="true"></span>
+
+      <div class="ribbon-group">
+        <div class="ribbon-controls">
+          <button type="button" id="btn-align-left" class="icon-btn" data-keep-focus title="Alinhar à esquerda">
+            <i data-lucide="align-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-align-center" class="icon-btn" data-keep-focus title="Centralizar">
+            <i data-lucide="align-center" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-align-right" class="icon-btn" data-keep-focus title="Alinhar à direita">
+            <i data-lucide="align-right" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="ribbon-label body-small text-text-secondary">Parágrafo</span>
+      </div>
+
+      <span class="ribbon-sep" aria-hidden="true"></span>
+
+      <div class="ribbon-group">
+        <div class="ribbon-controls">
+          <button type="button" id="btn-insert-text" class="icon-btn" title="Inserir caixa de texto">
+            <i data-lucide="type" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-insert-image" class="icon-btn" title="Inserir imagem">
+            <i data-lucide="image" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-insert-rect" class="icon-btn" title="Inserir retângulo">
+            <i data-lucide="square" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="ribbon-label body-small text-text-secondary">Inserir</span>
+      </div>
+
+      <span class="ribbon-sep" aria-hidden="true"></span>
+
+      <div class="ribbon-group">
+        <div class="ribbon-controls">
+          <button type="button" id="btn-bring-front" class="icon-btn" title="Trazer para frente" disabled>
+            <i data-lucide="bring-to-front" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-send-back" class="icon-btn" title="Enviar para trás" disabled>
+            <i data-lucide="send-to-back" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-duplicate" class="icon-btn" title="Duplicar (Ctrl+D)" disabled>
+            <i data-lucide="copy" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="btn-delete" class="icon-btn icon-btn-danger" title="Excluir (Delete)" disabled>
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="ribbon-label body-small text-text-secondary">Organizar</span>
+      </div>
+
+      <span class="ribbon-sep" aria-hidden="true"></span>
+
+      <div class="ribbon-group ribbon-group-ai">
+        <div class="ribbon-controls">
+          <form id="ai-form" class="ai-form">
+            <input
+              id="ai-input"
+              class="ai-input body-medium"
+              type="text"
+              maxlength="500"
+              placeholder="Peça um ajuste à IA…"
+              autocomplete="off"
+            >
+            <button type="submit" id="btn-ai" class="btn btn-secondary btn-sm body-small-strong">
+              <i data-lucide="wand-2" aria-hidden="true"></i>
+              <span>Aplicar</span>
+            </button>
+          </form>
+        </div>
+        <span class="ribbon-label body-small text-text-secondary" id="ai-status">IA</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="editor-main">
+    <aside class="editor-slides">
+      <p class="panel-title body-small-strong text-text-secondary">Slides</p>
+      <ol id="thumbs" class="thumbs"></ol>
+    </aside>
+
+    <main class="editor-canvas" id="canvas-area">
+      <div class="canvas-viewport" id="canvas-viewport">
+        <div class="slide-stage" id="slide-stage">
+          <iframe id="slide-frame" title="Slide em edição"></iframe>
+        </div>
+        <div class="selection-overlay" id="selection-overlay" hidden>
+          <span class="handle handle-nw" data-handle="nw"></span>
+          <span class="handle handle-n" data-handle="n"></span>
+          <span class="handle handle-ne" data-handle="ne"></span>
+          <span class="handle handle-e" data-handle="e"></span>
+          <span class="handle handle-se" data-handle="se"></span>
+          <span class="handle handle-s" data-handle="s"></span>
+          <span class="handle handle-sw" data-handle="sw"></span>
+          <span class="handle handle-w" data-handle="w"></span>
+        </div>
+      </div>
+    </main>
+
+    <aside class="editor-inspector">
+      <h2 class="heading-small text-text-default">Propriedades</h2>
+      <p id="inspector-empty" class="body-small text-text-secondary">
+        Clique em um elemento do slide para selecioná-lo. Duplo clique edita o texto.
+      </p>
+      <div class="inspector-fields">
+        <label class="body-small text-text-secondary">
+          X
+          <input id="insp-x" type="number" step="1" disabled>
+        </label>
+        <label class="body-small text-text-secondary">
+          Y
+          <input id="insp-y" type="number" step="1" disabled>
+        </label>
+        <label class="body-small text-text-secondary">
+          Largura
+          <input id="insp-w" type="number" step="1" min="20" disabled>
+        </label>
+        <label class="body-small text-text-secondary">
+          Altura
+          <input id="insp-h" type="number" step="1" min="20" disabled>
+        </label>
+        <label class="body-small text-text-secondary inspector-fill">
+          Preenchimento
+          <input id="insp-fill" type="color" value="#ffffff" disabled>
+        </label>
+      </div>
+    </aside>
+  </div>
+
+  <div class="drag-shield" id="drag-shield" hidden></div>
+  <input type="file" id="image-file" accept="image/*" hidden>
+
+  <script src="/static/editor.js" defer></script>
+</body>
+</html>
